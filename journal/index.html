@@ -59,6 +59,27 @@
   </p>
   <div class='journal-year'>2026</div>
   <h3>
+    Nov 24: Model Rocket Build & Flight
+  </h3>
+  <p>
+    Two weeks ago I decided to build a two-stage model rocket with a friend just for fun. Initially we decided to make our own propellant using KNO<sub>3</sub> and sugar, but after repeated failed attempts on ignition, we decided to skip homebrewing it and bought some C6-4 rocket motors online. 
+  </p>
+  <p>
+    <img src='flight2-separated.jpg' alt=''>
+  </p>
+  <p>
+    The body involves three parts: first stage, second stage and a nosecone. We limited the 3D-print to ~70g to save weight. The second stage also houses a parachute which is deployed on apogee automatically using the ejection charge built-in to the C6-4. The nosecone houses the computer that reads sensor data and sends it to the ground station via a radio transmitter.
+  </p>
+  <p>
+    <img src='flight2-computer.jpg' alt=''>
+  </p>
+  <p>
+    The flight computer mainly consists of an ESP32-C3 Super Mini, a MPU-6050 gyro+acci sensor, a BMP-280 baro+temp sensor, and a LoRa Ra-02 transceiver module set to 433 Hz, all soldered on a small 8x2cm perfboard.
+  </p>
+  <p>
+    The flight didn't go as expected -- the rocket tumbled again and again just after takeoff. I didn't put much thought into testing the model in software, so there's that. I did however do a swing test to make sure that CG lies ahead of the CP, with the nose pointing forward, but I now suspect that the CG wasn't far ahead enough of the CP to make it stable enough for flight. Also BIGGER FINS!!
+  </p>
+  <h3>
     Sep 29: The Tale of the Forgotten Books Volume 2
   </h3>
   <p>

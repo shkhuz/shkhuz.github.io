@@ -12,6 +12,20 @@ Here are my daily thoughts, organized by date. Stuff not terribly important go i
 
 <div class='journal-year'>2026</div>
 
+### Nov 24: Model Rocket Build & Flight
+
+Two weeks ago I decided to build a two-stage model rocket with a friend just for fun. Initially we decided to make our own propellant using KNO<sub>3</sub> and sugar, but after repeated failed attempts on ignition, we decided to skip homebrewing it and bought some C6-4 rocket motors online. 
+
+![](flight2-separated.jpg)
+
+The body involves three parts: first stage, second stage and a nosecone. We limited the 3D-print to ~70g to save weight. The second stage also houses a parachute which is deployed on apogee automatically using the ejection charge built-in to the C6-4. The nosecone houses the computer that reads sensor data and sends it to the ground station via a radio transmitter.
+
+![](flight2-computer.jpg)
+
+The flight computer mainly consists of an ESP32-C3 Super Mini, a MPU-6050 gyro+acci sensor, a BMP-280 baro+temp sensor, and a LoRa Ra-02 transceiver module set to 433 Hz, all soldered on a small 8x2cm perfboard.
+
+The flight didn't go as expected -- the rocket tumbled again and again just after takeoff. I didn't put much thought into testing the model in software, so there's that. I did however do a swing test to make sure that CG lies ahead of the CP, with the nose pointing forward, but I now suspect that the CG wasn't far ahead enough of the CP to make it stable enough for flight. Also BIGGER FINS!!
+
 ### Sep 29: The Tale of the Forgotten Books Volume 2
 
 Yeah, I know. Another few months and I'll beat Hunter x Hunter's hiatus record. But it's not like I have a lot to show for it. Things have been slow. I've been mainly tackling Aria's language design and seeing what works and what doesn't. The compiler is able to parse basic structures, but without finalizing the big design decisions, I am unable to work on it further.
