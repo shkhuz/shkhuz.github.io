@@ -1,5 +1,5 @@
 ---
-title: Nix and Electron
+title: Nix and electron
 date: 2025-11-05
 synopsis: >
   I hate Javascript. Or anything to do with Javascript for that matter. I hate Electron even more.

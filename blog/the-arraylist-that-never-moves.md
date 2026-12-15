@@ -1,5 +1,5 @@
 ---
-title: The Arraylist That Never Moves
+title: The arraylist that never moves
 date: 2026-10-02
 synopsis: >
   "Ooo-ieeee!" the Ghost of the Heap shrieked! "Here's another hole from me!"

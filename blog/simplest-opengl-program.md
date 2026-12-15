@@ -1,5 +1,5 @@
 ---
-title: Simplest OpenGL Program
+title: Simplest OpenGL program
 date: 2024-05-20
 synopsis: >
   Whenever I revisit OpenGL after a few years to write something arcane, because

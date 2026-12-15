@@ -1,5 +1,5 @@
 ---
-title: The Java .properties File Fiasco
+title: Java .properties file fiasco
 date: 2025-09-06
 synopsis: >
   My apparent lack of experience in Java is nothing to laugh about.

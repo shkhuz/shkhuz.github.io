@@ -1,5 +1,5 @@
 ---
-title: C Macros as a Poor Man’s std::vector
+title: C macros as a poor man’s std::vector
 date: 2025-11-19
 synopsis: >
   C is pretty cool. What's not cool about it is the lack of a good standard

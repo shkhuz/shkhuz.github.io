@@ -226,9 +226,13 @@ Why? tmux. I mainly switched to qtile because I needed a quick way to position m
 
 Why didn't I use tmux before? I did. Roughly about ~3-4 years ago. I just dipped my toes in to see what's so special. But at that time I was using Emacs as my main editor and most of my workflow didn't require a separate terminal -- Emacs had it all (compiling, gitting, searching, etc). Now that I use vim (after a brief stunt using my own editor), I require 2-4 terminals at any time so using tmux is a no-brainer.
 
-Of course, I also changed some things along with the WM. qtile had it's own status bar and openbox does not, so I reinstalled tint2. For notifications, I use dunst with notify-send (libnotify). 
+Of course, I also changed some things along with the WM. qtile had its own status bar and openbox does not, so I reinstalled tint2. For notifications, I use dunst with notify-send (libnotify). 
 
-There is a subtle bug where when I download something from firefox and click the button to open the containing folder, it opens the terminal emulator, not the file manager (PCManFM). Yet when I start the file manager beforehand and then click the button in firefox, it correcly opens in it. I'll have to look into it.
+There is a subtle bug where when I download something from firefox and click the button to open the containing folder, it opens the terminal emulator, not the file manager (PCManFM). Yet when I start the file manager beforehand and then click the button in firefox, it correcly<sup>1</sup> opens in it. I'll have to look into it.
+
+[[[
+<sup>1</sup>Yes this journal is AI-free.
+]]]
 
 ### Oct 14: College Math
 
