@@ -20,7 +20,8 @@ imm A = u32;
 imm B = struct {a: u32};
 imm C = enum {open, closed};
 imm D = union {open: u32, closed: u32};
-imm E = A;
+imm E = struct {u32, u8};
+imm F = A;
 
 // struct body has the same parsing as top-level.
 // this is used in importing a file, which namespaces
@@ -68,8 +69,10 @@ fn main() {std.log(civ add(1, 2));}
 imm c2 = 10;            // civ by default due to `10` constant
 civ mut b: u8 = 1;      // mutable variable at compile-time
 
-// optional function parameters
-fn print(fmt: []imm u8, args: any = .{}) {}
+// varargs
+fn print(fmt: []imm u8, args: ...) {
+    civ for (args as a) {}
+}
 
 // structs can have methods
 imm S = struct {
@@ -82,4 +85,47 @@ imm S = struct {
         self.b = b;
     }
 };
+
+// errors/optionals
+// error = {tag: u32, data: [16]u8}
+imm IoErr = error {
+    not_found: []imm u8,
+    timeout: u64,
+    perm_denied,
+};
+
+fn lookup(path: []imm u8, key: []imm u8) !?[]imm u8 {
+    imm f = open(path)?;
+    defererr close(f);
+    imm val = scan(f, key) ifnone return none;
+    close(f);
+    return val;
+}
+
+fn main() !void {
+    imm port = lookup("cfg.txt", "host") iferr as e {
+        // single-level check
+        if (e.IoErr.not_found as p) {
+            std.log("missing config:", p);
+            return;
+        }
+        // two-level check
+        else if (e.IoErr as io) switch (io) {
+            .not_found s => {},
+            .timeout s => {},
+            .perm_denied => {},
+        }
+        // mixed check (switch on all error variants at once)
+        else switch (e) {
+            // full name if same-name variants in more than one error
+            .IoError.not_found s => {},
+        }
+        return e;
+    } ifnone "localhost";
+}
+
+// this is a block string with auto-newlines
+  \\ hello
+  \\ nice
+
 ```

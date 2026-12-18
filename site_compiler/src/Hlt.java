@@ -21,7 +21,11 @@ public class Hlt {
         ),
         "aria", Set.of(
             "fn","imm","mut","return","if","else","while","for","void","f32",
-            "f64","struct","union","import"
+            "f64","struct","union","error","iferr","ifnone","yield",
+            "civ","defer","defererr","switch","as",
+            "u8","u16","u32","u64",
+            "i8","i16","i32","i64",
+            "isize","usize"
         ),
         "java", Set.of(
             "class","public","private","protected","static","void","int",
@@ -43,7 +47,7 @@ public class Hlt {
     static final Map<String, Set<String>> CONSTS = Map.of(
         "c", Set.of("true","false","NULL"),
         "cpp", Set.of("true","false","nullptr"),
-        "aria", Set.of("true","false","null","undefined"),
+        "aria", Set.of("true","false","null","undefined","none"),
         "java", Set.of("true","false","null"),
         "javascript", Set.of("true","false","null"),
         "python", Set.of("True","False","None")
@@ -52,7 +56,7 @@ public class Hlt {
     static final Map<String, Set<String>> INTRINSICS = Map.of(
         "c", Set.of("#include","#define","offsetof"),
         "cpp", Set.of("#include","#define","offsetof","#pragma"),
-        "aria", Set.of("@import","@to")
+        "aria", Set.of("@cast","@bitcast")
     );
 
     public static void init() {

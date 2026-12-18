@@ -58,15 +58,16 @@
 <span class='comment'>// here's how to define variables</span>
 <span class='keyword'>imm</span> a = <span class='const'>12</span>;             <span class='comment'>// immutable</span>
 <span class='keyword'>mut</span> b = <span class='string'>"hello"</span>;        <span class='comment'>// mutable</span>
-<span class='keyword'>imm</span> c: []<span class='keyword'>imm</span> u8 = <span class='string'>"hello again"</span>;        <span class='comment'>// with type annotations</span>
-<span class='keyword'>mut</span> d: u32 = <span class='const'>undefined</span>;                 <span class='comment'>// no default value</span>
+<span class='keyword'>imm</span> c: []<span class='keyword'>imm</span> <span class='keyword'>u8</span> = <span class='string'>"hello again"</span>;        <span class='comment'>// with type annotations</span>
+<span class='keyword'>mut</span> d: <span class='keyword'>u32</span> = <span class='const'>undefined</span>;                 <span class='comment'>// no default value</span>
 
 <span class='comment'>// as types are first-class values, here's how types are handled</span>
-<span class='keyword'>imm</span> A = u32;
-<span class='keyword'>imm</span> B = <span class='keyword'>struct</span> {a: u32};
+<span class='keyword'>imm</span> A = <span class='keyword'>u32</span>;
+<span class='keyword'>imm</span> B = <span class='keyword'>struct</span> {a: <span class='keyword'>u32</span>};
 <span class='keyword'>imm</span> C = enum {open, closed};
-<span class='keyword'>imm</span> D = <span class='keyword'>union</span> {open: u32, closed: u32};
-<span class='keyword'>imm</span> E = A;
+<span class='keyword'>imm</span> D = <span class='keyword'>union</span> {open: <span class='keyword'>u32</span>, closed: <span class='keyword'>u32</span>};
+<span class='keyword'>imm</span> E = <span class='keyword'>struct</span> {<span class='keyword'>u32</span>, <span class='keyword'>u8</span>};
+<span class='keyword'>imm</span> F = A;
 
 <span class='comment'>// struct body has the same parsing as top-level.</span>
 <span class='comment'>// this is used in importing a file, which namespaces</span>
@@ -80,26 +81,26 @@
 position: Vector2,
 
 <span class='comment'>// pointers are just like C &amp; mutable by default</span>
-<span class='keyword'>imm</span> p1: *u32 = &amp;d;          <span class='comment'>// error! mut-pointer to const item</span>
-<span class='keyword'>imm</span> p2: *<span class='keyword'>imm</span> u32 = &amp;d;      <span class='comment'>// ok</span>
-<span class='keyword'>mut</span> p3: *<span class='keyword'>imm</span> u32 = &amp;d;      <span class='comment'>// ptr pointee is const but ptr address in memory is mutable</span>
+<span class='keyword'>imm</span> p1: *<span class='keyword'>u32</span> = &amp;d;          <span class='comment'>// error! mut-pointer to const item</span>
+<span class='keyword'>imm</span> p2: *<span class='keyword'>imm</span> <span class='keyword'>u32</span> = &amp;d;      <span class='comment'>// ok</span>
+<span class='keyword'>mut</span> p3: *<span class='keyword'>imm</span> <span class='keyword'>u32</span> = &amp;d;      <span class='comment'>// ptr pointee is const but ptr address in memory is mutable</span>
 <span class='keyword'>imm</span> read = p1.*;
 
 <span class='comment'>// arrays and slices use `[]`</span>
-<span class='keyword'>imm</span> array = [_]u32 {};
+<span class='keyword'>imm</span> array = [_]<span class='keyword'>u32</span> {};
 
 <span class='comment'>// yield is used to return value from a block</span>
-<span class='keyword'>imm</span> e = <span class='keyword'>if</span> (<span class='const'>true</span>) {<span class='keyword'>imm</span> x = long_compute(); yield x;} <span class='keyword'>else</span> <span class='const'>0</span>;
+<span class='keyword'>imm</span> e = <span class='keyword'>if</span> (<span class='const'>true</span>) {<span class='keyword'>imm</span> x = long_compute(); <span class='keyword'>yield</span> x;} <span class='keyword'>else</span> <span class='const'>0</span>;
 
 <span class='comment'>// slices are ptr + len</span>
-<span class='keyword'>imm</span> s: []<span class='keyword'>imm</span> u32 = &amp;array;
+<span class='keyword'>imm</span> s: []<span class='keyword'>imm</span> <span class='keyword'>u32</span> = &amp;array;
 s.len;
 s.ptr;
 
 <span class='comment'>// for loops</span>
-<span class='keyword'>for</span> (<span class='const'>0</span>..<span class='const'>10</span> as i) {std.log(i);}
-<span class='keyword'>for</span> (s as e) {}
-<span class='keyword'>for</span> (array as a) {}
+<span class='keyword'>for</span> (<span class='const'>0</span>..<span class='const'>10</span> <span class='keyword'>as</span> i) {std.log(i);}
+<span class='keyword'>for</span> (s <span class='keyword'>as</span> e) {}
+<span class='keyword'>for</span> (array <span class='keyword'>as</span> a) {}
 
 <span class='comment'>// if/while</span>
 <span class='comment'>// paren around cond is mandatory. curly braces are optional just like C</span>
@@ -107,27 +108,72 @@ s.ptr;
 <span class='keyword'>while</span> (cond) {}
 
 <span class='comment'>// compile-time execution using civ</span>
-<span class='keyword'>fn</span> add(a: u8, b: u8) u8 {<span class='keyword'>return</span> a+b;}
-<span class='keyword'>fn</span> main() {std.log(civ add(<span class='const'>1</span>, <span class='const'>2</span>));}
+<span class='keyword'>fn</span> add(a: <span class='keyword'>u8</span>, b: <span class='keyword'>u8</span>) <span class='keyword'>u8</span> {<span class='keyword'>return</span> a+b;}
+<span class='keyword'>fn</span> main() {std.log(<span class='keyword'>civ</span> add(<span class='const'>1</span>, <span class='const'>2</span>));}
 
 <span class='comment'>// compile-time variables</span>
 <span class='keyword'>imm</span> c2 = <span class='const'>10</span>;            <span class='comment'>// civ by default due to `10` constant</span>
-civ <span class='keyword'>mut</span> b: u8 = <span class='const'>1</span>;      <span class='comment'>// mutable variable at compile-time</span>
+<span class='keyword'>civ</span> <span class='keyword'>mut</span> b: <span class='keyword'>u8</span> = <span class='const'>1</span>;      <span class='comment'>// mutable variable at compile-time</span>
 
-<span class='comment'>// optional function parameters</span>
-<span class='keyword'>fn</span> print(fmt: []<span class='keyword'>imm</span> u8, args: any = .{}) {}
+<span class='comment'>// varargs</span>
+<span class='keyword'>fn</span> print(fmt: []<span class='keyword'>imm</span> <span class='keyword'>u8</span>, args: ...) {
+    <span class='keyword'>civ</span> <span class='keyword'>for</span> (args <span class='keyword'>as</span> a) {}
+}
 
 <span class='comment'>// structs can have methods</span>
 <span class='keyword'>imm</span> S = <span class='keyword'>struct</span> {
-    a: u8,
-    b: u32,
+    a: <span class='keyword'>u8</span>,
+    b: <span class='keyword'>u32</span>,
 
-    <span class='keyword'>fn</span> init(self, a: u8, b: u32) {
+    <span class='keyword'>fn</span> init(self, a: <span class='keyword'>u8</span>, b: <span class='keyword'>u32</span>) {
         <span class='comment'>// self is a pointer to caller object</span>
         self.a = a;
         self.b = b;
     }
 };
+
+<span class='comment'>// errors/optionals</span>
+<span class='comment'>// error = {tag: u32, data: [16]u8}</span>
+<span class='keyword'>imm</span> IoErr = <span class='keyword'>error</span> {
+    not_found: []<span class='keyword'>imm</span> <span class='keyword'>u8</span>,
+    timeout: <span class='keyword'>u64</span>,
+    perm_denied,
+};
+
+<span class='keyword'>fn</span> lookup(path: []<span class='keyword'>imm</span> <span class='keyword'>u8</span>, key: []<span class='keyword'>imm</span> <span class='keyword'>u8</span>) !?[]<span class='keyword'>imm</span> <span class='keyword'>u8</span> {
+    <span class='keyword'>imm</span> f = open(path)?;
+    <span class='keyword'>defererr</span> close(f);
+    <span class='keyword'>imm</span> val = scan(f, key) <span class='keyword'>ifnone</span> <span class='keyword'>return</span> <span class='const'>none</span>;
+    close(f);
+    <span class='keyword'>return</span> val;
+}
+
+<span class='keyword'>fn</span> main() !<span class='keyword'>void</span> {
+    <span class='keyword'>imm</span> port = lookup(<span class='string'>"cfg.txt"</span>, <span class='string'>"host"</span>) <span class='keyword'>iferr</span> <span class='keyword'>as</span> e {
+        <span class='comment'>// single-level check</span>
+        <span class='keyword'>if</span> (e.IoErr.not_found <span class='keyword'>as</span> p) {
+            std.log(<span class='string'>"missing config:"</span>, p);
+            <span class='keyword'>return</span>;
+        }
+        <span class='comment'>// two-level check</span>
+        <span class='keyword'>else</span> <span class='keyword'>if</span> (e.IoErr <span class='keyword'>as</span> io) <span class='keyword'>switch</span> (io) {
+            .not_found s =&gt; {},
+            .timeout s =&gt; {},
+            .perm_denied =&gt; {},
+        }
+        <span class='comment'>// mixed check (switch on all error variants at once)</span>
+        <span class='keyword'>else</span> <span class='keyword'>switch</span> (e) {
+            <span class='comment'>// full name if same-name variants in more than one error</span>
+            .IoError.not_found s =&gt; {},
+        }
+        <span class='keyword'>return</span> e;
+    } <span class='keyword'>ifnone</span> <span class='string'>"localhost"</span>;
+}
+
+<span class='comment'>// this is a block string with auto-newlines</span>
+  \\ hello
+  \\ nice
+
 </pre><pre class='after'></pre></div>
 </article>
 </body>
