@@ -122,6 +122,15 @@ fn main() !void {
         }
         return e;
     } ifnone "localhost";
+
+    imm port2 = if (lookup("cfg.txt", "host") as l) {
+        // success branch
+        yield l;
+    } else as e {
+        // error branch
+        log(e);
+        yield "80";
+    }
 }
 
 // this is a block string with auto-newlines
