@@ -2,132 +2,130 @@
 title: Aria language reference
 ---
 
-This is an informal dump of my design of the language.
-
 ```aria
-// Hello World
-imm std = struct("std");
+// this is a comment
+/// this is a doc comment
 
-pub fn main() {
-    std.print("Hello world!");
-}
+// here is a function that is the entry point of our program
+fn main() void {}
 
-// Variables
-imm a = 1;
-mut b = 2;
-imm c: u32 = 2;
+// here's how to define variables
+imm a = 12;             // immutable
+mut b = "hello";        // mutable
+imm c: []imm u8 = "hello again";        // with type annotations
+mut d: u32 = undefined;                 // no default value
 
-// Functions
-fn b() {}
-fn b(a: u32) {}
-fn b(a: u32 = 1) {}                     // optional parameter value
-fn c() u8 {}
-
-// Arrays
-imm a = .{1, 2, 3};
-mut c = b[0];
-mut sz = b.len;
-
-// Pointers
-mut a: usize = 1;
-mut p: *usize = &a;
-mut immp: *imm usize = &a;
-mut b = p.*;
-
-// Slices
-imm a: [3]u8 = .{1, 2, 3};
-mut b: []u8 = &a;
-mut c = b[0];
-mut ptr = b.ptr;
-mut len = b.len;
-
-// Expression blocks
-imm a = {
-    imm b = 1;
-    yield b;
-};
-
-// Loops
-for (mut i = 0u8; i < 10; i += 1) {}    // normal loop
-for e (b) {}                            // iterating over slice
-for *e (b) {}                           // iterating over slice with ptr
-for *e, i (b) {}
-while (true) {}         
-while n (a) {}                          // iterating while optional is not null
-
-// Continue & Break
-for e, i (b) {
-    if (i == 10) break;
-    else if (i == 15) continue;
-}
-
-// If 
-if (a) 1 else 0;
-if (a) {} else {}
-if (a) {} else if (b) {} else {}
-if n (a) {}                             // unwrapping optional inside if
-
-// Casts
-mut a: u8 = 1;
-mut b: u16 = 2;
-mut c: u16 = a + b;                     // implicit cast
-mut d: u8 = @cast(3.00f);               // explicit cast
-mut d = @cast(u8, 3.00f);               // explicit cast
-
-// Enums
-imm A = enum {
-    a, b, c,
-};
-
-mut a = A.a;
-mut b = .b;
-
-// Switch
-switch (a) {
-    a, b, c => {},
-    else => {},
-}
-
-// Structs
-imm a = struct {
-    a: u8,
-    b: u16,
-    c: u32,
-    d: struct {},
-
-    mut e: u8;
-    fn f() {}
-};
-
-// Unions
-imm a = union {
-    a: u8, 
-    b: u16,
-};
-
-// Imports
-imm basil = struct("basil");            // imports 'basil.ar' file in cwd
-                                        // if file not found in cwd, it checks
-                                        // inside the lib directory
-
-// Type
+// as types are first-class values, here's how types are handled
 imm A = u32;
-imm B = u64;
+imm B = struct {a: u32};
+imm C = enum {open, closed};
+imm D = union {open: u32, closed: u32};
+imm E = struct {u32, u8};
+imm F = A;
 
-fn get(a: A, b: type) {}
+// struct body has the same parsing as top-level.
+// this is used in importing a file, which namespaces
+// under a struct.
+imm std = struct("std");                    // imports `std.ar` from `lib` directory
+imm values = struct("values.ar");           // imports `values.ar` from cwd
 
-// Function Pointers
-fn a() {}
-imm p: *imm fn() = &a;
-p();
+// a field decl is also a valid top-level declaration. this is useful when
+// importing a struct with fields: you can specify the fields the same way
+// you specify it inside `struct {}`.
+position: Vector2,
 
-// Static invocation at compile-time
-fn add(a: u32, b: u32) u32 {
-    return a + b;
+// pointers are just like C & mutable by default
+imm p1: *u32 = &d;          // error! mut-pointer to const item
+imm p2: *imm u32 = &d;      // ok
+mut p3: *imm u32 = &d;      // ptr pointee is const but ptr address in memory is mutable
+imm read = p1.*;
+
+// arrays and slices use `[]`
+imm array = [_]u32 {};
+
+// yield is used to return value from a block
+imm e = if (true) {imm x = long_compute(); yield x;} else 0;
+
+// slices are ptr + len
+imm s: []imm u32 = &array;
+s.len;
+s.ptr;
+
+// for loops
+for (0..10 as i) {std.log(i);}
+for (s as e) {}
+for (array as a) {}
+
+// if/while
+// paren around cond is mandatory. curly braces are optional just like C
+if (cond) {} else {}
+while (cond) {}
+
+// compile-time execution using civ
+fn add(a: u8, b: u8) u8 {return a+b;}
+fn main() {std.log(civ add(1, 2));}
+
+// compile-time variables
+imm c2 = 10;            // civ by default due to `10` constant
+civ mut b: u8 = 1;      // mutable variable at compile-time
+
+// varargs
+fn print(fmt: []imm u8, args: ...) {
+    civ for (args as a) {}
 }
 
-mut a = 2u32;
-mut b = 3u32;
-// 'c' is known at compile-time
-mut c = siv add(a, b);
+// structs can have methods
+imm S = struct {
+    a: u8,
+    b: u32,
+
+    fn init(self, a: u8, b: u32) {
+        // self is a pointer to caller object
+        self.a = a;
+        self.b = b;
+    }
+};
+
+// errors/optionals
+// error = {tag: u32, data: [16]u8}
+imm IoErr = error {
+    not_found: []imm u8,
+    timeout: u64,
+    perm_denied,
+};
+
+fn lookup(path: []imm u8, key: []imm u8) !?[]imm u8 {
+    imm f = open(path)?;
+    defererr close(f);
+    imm val = scan(f, key) ifnone return none;
+    close(f);
+    return val;
+}
+
+fn main() !void {
+    imm port = lookup("cfg.txt", "host") iferr as e {
+        // single-level check
+        if (e.IoErr.not_found as p) {
+            std.log("missing config:", p);
+            return;
+        }
+        // two-level check
+        else if (e.IoErr as io) switch (io) {
+            .not_found s => {},
+            .timeout s => {},
+            .perm_denied => {},
+        }
+        // mixed check (switch on all error variants at once)
+        else switch (e) {
+            // full name if same-name variants in more than one error
+            .IoError.not_found s => {},
+        }
+        return e;
+    } ifnone "localhost";
+}
+
+// this is a block string with auto-newlines
+  \\ hello
+  \\ nice
+
 ```
